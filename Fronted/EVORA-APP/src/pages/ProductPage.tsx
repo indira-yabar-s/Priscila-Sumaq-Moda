@@ -62,7 +62,7 @@ export default function ProductPage() {
   ].filter(Boolean) as { label: string; value: number }[]
 
   const facts = [
-    { label: 'Talla', value: product.size },
+    product.size && { label: 'Talla', value: product.size },
     { label: 'Estado', value: CONDITION_LABEL[product.garmentCondition] },
     product.brand && { label: 'Marca', value: product.brand },
     product.model && { label: 'Modelo', value: product.model },
@@ -187,7 +187,7 @@ export default function ProductPage() {
                 <p className="mt-2 text-[13px] text-tinta-suave">Tomadas con la prenda extendida sobre una mesa.</p>
               </div>
             ) : (
-              <a href={whatsappLink(`Hola, ¿me pueden dar las medidas de "${product.name}" (talla ${product.size})?`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[15px] text-oliva underline underline-offset-4">
+              <a href={whatsappLink(`Hola, ¿me pueden dar las medidas de "${product.name}"${product.size ? ` (talla ${product.size})` : ''}?`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[15px] text-oliva underline underline-offset-4">
                 <WhatsappIcon /> ¿Necesitas una medida? Pregúntanos
               </a>
             )}

@@ -1,24 +1,24 @@
 // Datos de la tienda que cambian poco. Edita aqui (no hace falta tocar el resto del codigo).
 export const STORE = {
-  name: 'EVORA',
-  tagline: 'Ropa americana elegida prenda por prenda',
-  // Para el Libro de Reclamaciones: nombre o razon social y RUC del dueño del negocio
-  legalName: 'Nombre del titular, RUC 10XXXXXXXXX (completar)',
+  name: 'Priscila Sumaq Moda',
+  tagline: 'Ropa americana seleccionada para ti',
+  // Para el Libro de Reclamaciones: razon social / titular y RUC (completar cuando los tengas)
+  legalName: 'Priscila Sumaq Moda',
   // El puesto del mercado (confianza: "puedes venir a verla")
   stall: {
     name: 'Nuestro puesto',
-    market: 'Mercado de Av. Universitaria (completa el nombre)',
-    address: 'Av. Universitaria, Comas, Lima (completa el número de puesto)',
+    address: 'Av. Universitaria, Comas, Lima',
     hours: 'Lunes a domingo, 9:00 a. m. a 7:00 p. m.',
     mapsUrl: 'https://maps.google.com/?q=Av.+Universitaria+Comas+Lima',
-    image: '/placeholders/puesto.svg',
   },
-  whatsapp: '51999999999', // solo para consultas
-  tiktok: 'https://www.tiktok.com/@evora.pe',
-  instagram: 'https://www.instagram.com/evora.pe',
-  heroImage: '/placeholders/vestido-1.svg',
+  whatsapp: '51999999999', // solo para consultas (cambia por el numero real)
+  // Redes: deja '' si aun no existe la cuenta (el enlace se oculta solo)
+  tiktok: '',
+  instagram: '',
+  // Foto de la portada (una de las prendas reales)
+  heroImage: '/prendas/01-vestido-verde-floral/01.jpg',
   announcements: [
-    'Cada prenda es única: cuando se vende, no vuelve',
+    'De cada modelo llega una sola pieza',
     'Aparta tu prenda 30 minutos y paga con Yape o Plin',
     'Recojo gratis en el puesto, delivery en Lima y envíos a provincia',
   ],

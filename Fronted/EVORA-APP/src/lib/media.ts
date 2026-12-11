@@ -2,11 +2,11 @@ import { API_URL } from '../api/client'
 
 /**
  * Las fotos subidas desde el panel vienen como "/api/media/15" (viven en el backend).
- * Las de ejemplo vienen como "/placeholders/x.svg" (viven en el frontend).
+ * Las del catalogo vienen como "/prendas/..." (viven en el frontend, en public/prendas).
  * Esta funcion arma la URL correcta para cada caso.
  */
 export function mediaSrc(url: string | null | undefined): string {
-  if (!url) return '/placeholders/blusa-1.svg'
+  if (!url) return '/marca/logo.png'
   if (url.startsWith('/api/')) {
     const origin = API_URL.replace(/\/api\/?$/, '') // http://localhost:8080
     return origin + url

@@ -7,8 +7,8 @@ export default function Footer() {
     <footer className="mt-20 border-t border-arena pb-24 pt-12 md:pb-12">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="text-[26px] font-bold leading-none tracking-tight text-oliva">evora</p>
-          <p className="mt-3 max-w-xs text-tinta-suave">{STORE.tagline}. Piezas únicas: cuando se venden, no vuelven.</p>
+          <img src="/marca/logo.png" alt="Priscila Sumaq Moda" className="h-28 w-auto" loading="lazy" />
+          <p className="mt-3 max-w-xs text-tinta-suave">{STORE.tagline}. De cada modelo llega una sola pieza.</p>
           <div className="mt-6 space-y-2 text-[15px] text-tinta-suave">
             <p className="flex gap-2"><PinIcon className="mt-0.5 h-5 w-5 shrink-0" />{STORE.stall.address}</p>
             <p className="flex gap-2"><ClockIcon className="mt-0.5 h-5 w-5 shrink-0" />{STORE.stall.hours}</p>
@@ -32,11 +32,11 @@ export default function Footer() {
                 <WhatsappIcon /> Consultas por WhatsApp
               </a>
             </li>
-            <li>
+            {STORE.tiktok && (<li>
               <a href={STORE.tiktok} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-oliva">
                 <TikTokIcon /> Lives en TikTok
               </a>
-            </li>
+            </li>)}
             <li><Link to="/cuenta" className="hover:text-oliva">Mi cuenta</Link></li>
             <li>
               <Link to="/libro-de-reclamaciones" className="inline-flex items-center gap-2 hover:text-oliva">
@@ -47,7 +47,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="mx-auto mt-12 max-w-6xl px-4 text-[13px] text-tinta-suave">
-        © {new Date().getFullYear()} EVORA. Precios en soles.
+        © {new Date().getFullYear()} {STORE.name}. Precios en soles.
       </p>
     </footer>
   )

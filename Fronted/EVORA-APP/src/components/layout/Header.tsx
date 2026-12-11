@@ -25,8 +25,8 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-arena bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4">
-        <Link to="/" className="text-[24px] font-bold leading-none tracking-tight text-oliva" aria-label="EVORA, inicio">
-          evora
+        <Link to="/" className="shrink-0" aria-label="Priscila Sumaq Moda, inicio">
+          <img src="/marca/logo-horizontal.png" alt="Priscila Sumaq Moda" className="h-11 w-auto sm:h-12" />
         </Link>
 
         <nav className="hidden flex-1 items-center gap-6 md:flex" aria-label="Principal">
@@ -67,7 +67,7 @@ export default function Header() {
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Busca: vestido, blusa, Nike…"
+            placeholder="Busca: vestido, blusa, body…"
             className="h-12 flex-1 bg-transparent text-[17px] outline-none"
             aria-label="Buscar prendas"
             enterKeyHint="search"

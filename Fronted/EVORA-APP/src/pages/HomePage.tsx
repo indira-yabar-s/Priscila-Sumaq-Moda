@@ -3,20 +3,13 @@ import { Link } from 'react-router-dom'
 import { shopApi } from '../api/shop'
 import Countdown from '../components/Countdown'
 import { ArrowIcon, BoxIcon, ClockIcon, PinIcon, StallIcon, SwipeIcon, TruckIcon } from '../components/Icons'
-import Media from '../components/Media'
 import { ProductGrid, ProductGridSkeleton, ProductRail } from '../components/ProductGrid'
 import { STORE } from '../config/store'
 import { useStore } from '../context/StoreContext'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { mediaSrc } from '../lib/media'
 import { formatPriceShort, STYLES } from '../lib/format'
 import type { DropOverview, ProductCard } from '../types'
-
-// Foto de ejemplo para cada categoria principal (si la categoria no tiene imagen propia)
-const CATEGORY_FALLBACK: Record<string, string> = {
-  mujer: '/placeholders/vestido-2.svg',
-  hombre: '/placeholders/camisa-h.svg',
-  zapatillas: '/placeholders/zapatilla-1.svg',
-}
 
 export default function HomePage() {
   usePageTitle('')
@@ -37,7 +30,6 @@ export default function HomePage() {
     })
   }, [])
 
-  const hero = latest[0]
   const dropProducts = drops?.currentProducts ?? []
   const newArrivals = (dropProducts.length ? dropProducts : latest).slice(0, 8)
 
@@ -47,10 +39,10 @@ export default function HomePage() {
       <section className="grid items-center gap-8 pb-12 pt-10 md:grid-cols-2 md:pt-14">
         <div>
           <h1 className="font-display text-[36px] font-semibold leading-[1.08] text-oliva sm:text-[52px]">
-            Ropa americana, elegida prenda por prenda.
+            Ropa americana seleccionada para ti.
           </h1>
           <p className="mt-4 max-w-md text-[17px] text-tinta-suave">
-            Piezas únicas para mujer y hombre. Cuando se venden, no vuelven.
+            Elegimos los mejores modelos, y de cada uno llega una sola pieza.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-5">
             <Link to="/descubrir" className="btn-primary"><SwipeIcon className="h-5 w-5" /> Deslizar prendas</Link>
@@ -66,18 +58,9 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Foto grande solo en computadora; en celular las fotos empiezan justo abajo */}
-        <Link to="/descubrir" className="relative hidden md:block" aria-label="Abrir Descubrir">
-          {hero ? (
-            <>
-              <Media url={hero.mediaUrls[0]} alt={hero.name} eager className="aspect-[4/5] w-full rounded-md object-cover" />
-              <span className="absolute bottom-4 left-4 rounded-full bg-white px-4 py-2 text-[14px] font-semibold">
-                {hero.name}, {formatPriceShort(hero.price)}
-              </span>
-            </>
-          ) : (
-            <div className="aspect-[4/5] w-full animate-pulse rounded-md bg-salvia" />
-          )}
+        {/* Foto real de la portada */}
+        <Link to="/descubrir" className="relative mx-auto block w-full max-w-sm overflow-hidden rounded-md bg-salvia md:max-w-none" aria-label="Abrir Descubrir">
+          <img src={STORE.heroImage} alt="Vestido midi verde floral" className="aspect-[4/5] w-full object-cover object-top" fetchPriority="high" />
         </Link>
       </section>
 
@@ -118,8 +101,14 @@ export default function HomePage() {
           {mainCategories.map((c) => (
             <Link key={c.id} to={`/catalogo/${c.slug}`} className="group">
               <div className="overflow-hidden rounded-md bg-salvia">
-                <img src={c.imageUrl || CATEGORY_FALLBACK[c.slug] || '/placeholders/blusa-1.svg'} alt="" loading="lazy"
-                  className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                {c.imageUrl ? (
+                  <img src={mediaSrc(c.imageUrl)} alt="" loading="lazy"
+                    className="aspect-[3/4] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
+                ) : (
+                  <div className="flex aspect-[3/4] w-full items-center justify-center bg-salvia">
+                    <img src="/marca/logo.png" alt="" className="h-1/2 w-auto opacity-80" />
+                  </div>
+                )}
               </div>
               <p className="mt-2 text-[15px] font-semibold">{c.name}</p>
               <p className="text-[13px] text-tinta-suave">{c.productCount} {c.productCount === 1 ? 'disponible' : 'disponibles'}</p>
@@ -146,7 +135,9 @@ export default function HomePage() {
 
       {/* ===== El puesto ===== */}
       <section className="grid items-center gap-6 py-14 md:grid-cols-2">
-        <img src={STORE.stall.image} alt="Nuestro puesto en el mercado" className="aspect-[3/2] w-full rounded-md object-cover" loading="lazy" />
+        <div className="flex aspect-[3/2] w-full items-center justify-center rounded-md bg-salvia">
+          <img src="/marca/logo.png" alt={STORE.name} className="h-3/4 w-auto" loading="lazy" />
+        </div>
         <div>
           <h2 className="font-display text-[24px] font-semibold text-oliva sm:text-[28px]">Visítanos en el puesto</h2>
           <p className="mt-2 text-tinta-suave">Aparta aquí y pruébate la prenda antes de pagar.</p>

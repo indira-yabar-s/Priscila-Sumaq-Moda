@@ -66,7 +66,7 @@ export default function BagDrawer() {
                     </Link>
                     <div className="min-w-0 flex-1">
                       <p className="line-clamp-2 font-medium leading-snug">{item.name}</p>
-                      <p className="text-[14px] text-tinta-suave">Talla {item.size}</p>
+                      {item.size && <p className="text-[14px] text-tinta-suave">Talla {item.size}</p>}
                       <div className="mt-2 flex items-center justify-between">
                         <PriceTag price={item.price} size="sm" muted={gone} />
                         <button onClick={() => remove(item.id)} className="text-[14px] text-tinta-suave underline underline-offset-4">Quitar</button>

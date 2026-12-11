@@ -39,7 +39,7 @@ export default function AdminOrderDetail() {
   if (!order) return error ? <ErrorBox message={error} /> : <Spinner />
   const o = order
   const setStatus = (s: OrderStatus, text?: string) => run(() => adminApi.updateOrderStatus(o.id, s), text)
-  const waText = `Hola ${o.customerName.split(' ')[0]}, te escribimos de EVORA por tu pedido ${o.code}.`
+  const waText = `Hola ${o.customerName.split(' ')[0]}, te escribimos de Priscila Sumaq Moda por tu pedido ${o.code}.`
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">

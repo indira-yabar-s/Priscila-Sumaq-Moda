@@ -38,7 +38,7 @@ export default function AdminLayout() {
   return (
     <div className="min-h-screen bg-algodon md:flex">
       <aside className="hidden w-60 shrink-0 border-r border-arena bg-white p-5 md:block">
-        <Link to="/admin" className="font-display text-[30px] font-semibold text-oliva">evora</Link>
+        <Link to="/admin" aria-label="Priscila Sumaq Moda"><img src="/marca/logo-horizontal.png" alt="Priscila Sumaq Moda" className="h-11 w-auto" /></Link>
         <p className="mb-6 text-[13px] text-tinta-suave">Panel de la tienda</p>
         <Link to="/admin/prendas/nueva" className="btn-primary mb-6 w-full"><CameraIcon className="h-5 w-5" /> Cargar prenda</Link>
         {nav}
@@ -51,7 +51,7 @@ export default function AdminLayout() {
       {/* Celular */}
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-arena bg-white px-4 md:hidden">
         <button onClick={() => setMenuOpen(true)} className="inline-flex h-11 w-11 items-center justify-center" aria-label="Menú"><MenuIcon /></button>
-        <Link to="/admin" className="font-display text-[24px] font-semibold text-oliva">evora</Link>
+        <Link to="/admin" aria-label="Priscila Sumaq Moda"><img src="/marca/logo-horizontal.png" alt="Priscila Sumaq Moda" className="h-9 w-auto" /></Link>
         <Link to="/admin/prendas/nueva" className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-oliva text-algodon" aria-label="Cargar prenda">
           <CameraIcon className="h-5 w-5" />
         </Link>

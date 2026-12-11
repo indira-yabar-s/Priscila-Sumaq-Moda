@@ -248,7 +248,7 @@ export default function CheckoutPage() {
                   <Media url={i.mediaUrls[0]} alt="" className={`aspect-[4/5] w-14 shrink-0 rounded-md object-cover ${gone ? 'opacity-40 grayscale' : ''}`} />
                   <div className="min-w-0 flex-1">
                     <p className="line-clamp-1 text-[15px] font-medium">{i.name}</p>
-                    <p className="text-[13px] text-tinta-suave">Talla {i.size}</p>
+                    {i.size && <p className="text-[13px] text-tinta-suave">Talla {i.size}</p>}
                     {gone && <p className="text-[13px] text-terracota">Ya no está disponible</p>}
                   </div>
                   <PriceTag price={i.price} size="sm" muted={gone} />

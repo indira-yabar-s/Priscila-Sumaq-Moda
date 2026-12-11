@@ -72,7 +72,7 @@ function CategoryForm({ cat, parents, onDone }: { cat: Category | null; parents:
   return (
     <form onSubmit={submit} noValidate className="panel mt-6 grid gap-4 sm:grid-cols-2">
       <FormField label="Nombre" htmlFor="c-name"><input id="c-name" className="input" value={name} onChange={(e) => { setName(e.target.value); if (!cat) setSlug(slugify(e.target.value)) }} /></FormField>
-      <FormField label="Para la dirección web" htmlFor="c-slug" hint={`evora.pe/catalogo/${slug || '...'}`}><input id="c-slug" className="input" value={slug} onChange={(e) => setSlug(slugify(e.target.value))} /></FormField>
+      <FormField label="Para la dirección web" htmlFor="c-slug" hint={`priscilasumaqmoda.pe/catalogo/${slug || '...'}`}><input id="c-slug" className="input" value={slug} onChange={(e) => setSlug(slugify(e.target.value))} /></FormField>
       <FormField label="Dentro de" htmlFor="c-parent">
         <select id="c-parent" className="input" value={parentId} onChange={(e) => setParentId(e.target.value ? Number(e.target.value) : '')}>
           <option value="">Es principal (Mujer, Hombre…)</option>

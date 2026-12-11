@@ -19,7 +19,7 @@ Tienda de ropa americana de piezas únicas. Hecha a partir de AVREN, con cambios
 1. En pgAdmin crea la base de datos **evora**.
 2. Copia `src/main/resources/application-local.properties.example` como `application-local.properties` y pon tu clave de PostgreSQL. (Ya te lo dejé creado con tu clave; ese archivo no se sube a GitHub.)
 3. Abre la carpeta en IntelliJ (JDK 21 igual que AVREN) y ejecuta `EvoraApplication`.
-4. Al arrancar crea: el admin, las categorías (Mujer, Hombre, Zapatillas y subcategorías), las zonas de Lima y 16 prendas de ejemplo con fotos genéricas.
+4. Al arrancar crea: el admin, las categorías (Vestidos, Blusas, Bodies), las zonas de Lima y las 17 prendas reales de Priscila Sumaq Moda (borra las de ejemplo si existían). Es seguro repetirlo.
 
 Admin inicial: `admin@evora.pe` con la clave definida en `app.admin.password` (application-local.properties en local, variable `ADMIN_PASSWORD` en producción).
 
@@ -33,7 +33,7 @@ Abre http://localhost:5173. El panel está en http://localhost:5173/admin.
 ## 2. Cosas que debes completar
 - `src/config/store.ts` (frontend): dirección y número de puesto, horario, WhatsApp, TikTok, Instagram, nombre y RUC para el Libro de Reclamaciones, foto del puesto.
 - Números de Yape/Plin y cuenta bancaria: variables del backend (`YAPE_NUMBER`, `PLIN_NUMBER`, `ACCOUNT_HOLDER`, `BANK_NAME`, `BANK_ACCOUNT`, `BANK_CCI`).
-- Cuando cargues las prendas reales: `SEED_ENABLED=false` y desactiva (o edita) las de ejemplo desde el panel.
+- Las prendas reales y sus fotos vienen en el código (`RealCatalog.java` y `Fronted/EVORA-APP/public/prendas/`). `CATALOG_SEED_ENABLED=false` desactiva esa carga automática.
 
 ## 3. Publicar en Railway
 1. Sube el proyecto a GitHub (dos carpetas: backend y frontend; puede ser un solo repositorio).
@@ -47,7 +47,7 @@ Abre http://localhost:5173. El panel está en http://localhost:5173/admin.
    - `ADMIN_EMAIL`, `ADMIN_PASSWORD`
    - `YAPE_NUMBER`, `PLIN_NUMBER`, `ACCOUNT_HOLDER`, `BANK_NAME`, `BANK_ACCOUNT`, `BANK_CCI`
    - `CORS_ORIGINS` = la dirección del frontend (la pones cuando la tengas, paso 6)
-   - `SEED_ENABLED` = `true` para probar, `false` cuando cargues las reales
+   - `CATALOG_SEED_ENABLED` = `true` (por defecto; carga las 17 prendas reales y borra las de ejemplo)
 5. En *Settings → Networking* genera un dominio para el backend (ej. `evora-api.up.railway.app`).
 6. **New → GitHub Repo** otra vez, *Root Directory* = carpeta del frontend. Variable: `VITE_API_URL` = `https://evora-api.up.railway.app/api`. Railway ejecuta `npm run build` y luego `npm start`. Genera su dominio y ponlo en `CORS_ORIGINS` del backend.
 

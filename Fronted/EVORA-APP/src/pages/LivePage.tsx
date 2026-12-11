@@ -29,9 +29,9 @@ export default function LivePage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
         <h1 className="font-display text-[38px] font-semibold">Ahora no estamos en vivo</h1>
-        <p className="mt-3 text-tinta-suave">Síguenos en TikTok para enterarte del próximo live. Mientras tanto, mira las prendas disponibles.</p>
+        <p className="mt-3 text-tinta-suave">Avisaremos por nuestras redes cuando haya un próximo live. Mientras tanto, mira las prendas disponibles.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <a href={STORE.tiktok} target="_blank" rel="noreferrer" className="btn-primary"><TikTokIcon /> Seguir en TikTok</a>
+          {STORE.tiktok && <a href={STORE.tiktok} target="_blank" rel="noreferrer" className="btn-primary"><TikTokIcon /> Seguir en TikTok</a>}
           <Link to="/descubrir" className="btn-outline">Descubrir prendas</Link>
         </div>
       </div>
@@ -45,7 +45,7 @@ export default function LivePage() {
           <p className="inline-flex items-center gap-2 text-[15px]">
             <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-salvia" /> En vivo ahora
           </p>
-          <h1 className="mt-1 font-display text-[32px] font-semibold leading-tight">{live.title || 'Live de EVORA'}</h1>
+          <h1 className="mt-1 font-display text-[32px] font-semibold leading-tight">{live.title || `Live de ${STORE.name}`}</h1>
           <p className="mt-1 text-algodon/80">Toca la prenda que están mostrando y apártala aquí antes que otra persona.</p>
         </div>
         {live.url && (

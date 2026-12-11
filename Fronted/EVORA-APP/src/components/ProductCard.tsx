@@ -35,7 +35,7 @@ export default function ProductCard({ product, eager = false }: { product: Card;
         <p className="mt-2.5 line-clamp-1 text-[14.5px]">{product.name}</p>
         <div className="mt-0.5 flex items-baseline justify-between gap-2">
           <PriceTag price={product.price} size="sm" muted={sold} />
-          <span className="text-[13px] text-tinta-suave">Talla {product.size}</span>
+          {product.size && <span className="text-[13px] text-tinta-suave">Talla {product.size}</span>}
         </div>
       </Link>
       <button

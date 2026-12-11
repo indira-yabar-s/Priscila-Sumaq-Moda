@@ -40,7 +40,7 @@ export default function AdminLogin() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-salvia px-4">
       <form onSubmit={submit} noValidate className="w-full max-w-sm space-y-4 rounded-lg bg-white p-7">
-        <p className="font-display text-[34px] font-semibold leading-none text-oliva">evora</p>
+        <img src="/marca/logo-horizontal.png" alt="Priscila Sumaq Moda" className="h-14 w-auto" />
         <p className="text-tinta-suave">Panel de la tienda</p>
         <FormField label="Correo" htmlFor="l-email">
           <input id="l-email" type="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" />

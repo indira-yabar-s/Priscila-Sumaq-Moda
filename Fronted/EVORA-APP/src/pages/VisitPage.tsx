@@ -13,7 +13,9 @@ export default function VisitPage() {
       <h1 className="font-display text-[40px] font-semibold">Visítanos y envíos</h1>
 
       <section className="mt-8 grid gap-6 md:grid-cols-2">
-        <img src={STORE.stall.image} alt="Nuestro puesto" className="aspect-[3/2] w-full rounded-md object-cover" />
+        <div className="flex aspect-[3/2] w-full items-center justify-center rounded-md bg-salvia">
+          <img src="/marca/logo.png" alt={STORE.name} className="h-3/4 w-auto" />
+        </div>
         <div className="space-y-3">
           <h2 className="font-display text-[28px] font-semibold">{STORE.stall.name}</h2>
           <p className="flex gap-3"><PinIcon className="mt-1 h-5 w-5 shrink-0 text-terracota" />{STORE.stall.address}</p>

@@ -168,8 +168,7 @@ function Slide({ product, index, onVisible }: { product: ProductCard; index: num
         <p className="text-[26px] font-bold text-white">{formatPriceShort(product.price)}</p>
         <h2 className="mt-1 pr-16 font-display text-[24px] font-semibold leading-tight">{product.name}</h2>
         <p className="mt-1 text-algodon/85">
-          Talla {product.size}
-          {product.brand ? `, ${product.brand}` : ''}. {CONDITION_LABEL[product.garmentCondition]}.
+          {[product.size && `Talla ${product.size}`, product.brand, CONDITION_LABEL[product.garmentCondition]].filter(Boolean).join(' · ')}
         </p>
         <div className="mt-4 flex gap-3">
           <Link to={`/prenda/${product.slug}`} className="btn-light flex-1">Ver detalles</Link>

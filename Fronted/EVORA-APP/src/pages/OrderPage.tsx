@@ -84,7 +84,7 @@ export default function OrderPage() {
               </Link>
               <div className="flex-1">
                 <p className="font-medium">{i.productName}</p>
-                <p className="text-[14px] text-tinta-suave">Talla {i.size}</p>
+                {i.size && <p className="text-[14px] text-tinta-suave">Talla {i.size}</p>}
               </div>
               <p className="font-semibold">{formatPrice(Number(i.price))}</p>
             </li>

@@ -16,7 +16,7 @@ public record AppProperties(
         Orders orders,
         Admin admin,
         Payment payment,
-        Seed seed
+        Catalog catalog
 ) {
     public record Jwt(String secret, long expirationMs) {}
 
@@ -40,5 +40,6 @@ public record AppProperties(
             boolean cardEnabled
     ) {}
 
-    public record Seed(boolean enabled) {}
+    /** seedEnabled: carga las prendas reales si faltan (RealCatalog) y borra las de ejemplo. */
+    public record Catalog(boolean seedEnabled) {}
 }
