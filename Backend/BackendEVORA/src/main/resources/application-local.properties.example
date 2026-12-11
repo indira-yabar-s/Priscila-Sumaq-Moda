@@ -1,0 +1,6 @@
+﻿# Copia este archivo como application-local.properties (mismo lugar) y completa tus claves.
+# Ese archivo NO se sube a GitHub.
+spring.datasource.password=tu_clave_de_postgres
+# JWT: minimo 32 caracteres
+app.jwt.secret=una_clave_larga_de_al_menos_32_caracteres
+app.admin.password=tu_clave_de_admin

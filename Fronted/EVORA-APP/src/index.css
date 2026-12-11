@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/*
+  EVORA - paleta "Dusty Rose"
+  Los 5 colores base se cambian solo aqui. Los tokens de uso (oliva, salvia, arena...)
+  conservan su nombre porque los componentes los usan como clases (bg-oliva, text-tinta...).
+*/
+@theme static {
+  /* Paleta base */
+  --color-vino: #5a3a42;      /* textos fuertes, encabezados, boton principal */
+  --color-malva: #b6828b;     /* acentos y hover */
+  --color-rosa: #e6c9cc;      /* fondos suaves, etiquetas */
+  --color-crema: #faf6f4;     /* fondo general */
+  --color-topo: #c8b6b0;      /* bordes y detalles */
+
+  /* Tokens de uso */
+  --color-algodon: var(--color-crema);
+  --color-tinta: #3f2a30;     /* texto de lectura: vino mas profundo */
+  --color-tinta-suave: #6a5259;
+  --color-oliva: var(--color-vino);
+  --color-oliva-oscuro: #7a4f59; /* hover del boton principal: vino con malva, legible con texto claro */
+  --color-salvia: var(--color-rosa);
+  --color-arena: var(--color-topo);
+  --color-terracota: #a8324a; /* solo avisos (vendida, errores) */
+  --color-terracota-claro: #f8e1e5;
+
+  --font-display: "Manrope Variable", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-algodon text-tinta font-sans antialiased;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* En @layer base para que las clases de texto (text-white, text-algodon...) puedan ganarle.
+   En bloques oscuros o sobre fotos, los titulos heredan el color claro. */
+@layer base {
+  h1, h2, h3 {
+    color: var(--color-vino);
+  }
+
+  :is(.bg-oliva, .bg-tinta, .text-algodon, .text-white) :is(h1, h2, h3) {
+    color: inherit;
+  }
+}
+
+::selection {
+  background: var(--color-rosa);
+  color: var(--color-tinta);
+}
+
+/* Titulos: misma letra, mas apretada */
+.font-display {
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-malva);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clases reutilizables (Tailwind v4: @utility permite usarlas en @apply y con hover:, md:, etc.) */
+
+@utility btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-[14.5px] font-semibold transition-all duration-200 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.98] disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none;
+}
+
+@utility btn-primary {
+    @apply btn bg-oliva text-algodon shadow-sm shadow-vino/20 hover:bg-oliva-oscuro hover:shadow-md hover:shadow-vino/25;
+}
+
+@utility btn-outline {
+    @apply btn border border-malva text-vino hover:bg-rosa/50;
+}
+
+@utility btn-light {
+    @apply btn bg-algodon text-oliva shadow-sm hover:bg-rosa;
+}
+
+@utility btn-sm {
+    @apply inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-all duration-200 ease-out hover:brightness-95 active:scale-[0.97] disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility input {
+    @apply min-h-12 w-full rounded-xl border border-arena bg-white px-4 text-[16px] outline-none transition duration-200 focus:border-oliva focus:ring-3 focus:ring-malva/30;
+}
+
+@utility panel {
+    @apply rounded-2xl border border-arena bg-white p-5 shadow-sm shadow-vino/5;
+}
+
+@utility chip {
+    @apply inline-flex min-h-9 items-center rounded-full border border-arena bg-white px-4 text-[13.5px] font-medium transition duration-200 hover:border-malva hover:shadow-sm;
+}
+
+@utility chip-on {
+    @apply border-oliva bg-oliva text-algodon hover:border-oliva;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

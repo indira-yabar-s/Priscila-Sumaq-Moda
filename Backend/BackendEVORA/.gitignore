@@ -1,0 +1,27 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+### VS Code ###
+.vscode/
+
+### Variables de entorno (NUNCA subir claves) ###
+.env
+.env.*
+application-local.properties
+
+### Sistema ###
+.DS_Store
+Thumbs.db
+
+### Claves locales (nunca a GitHub) ###
+src/main/resources/application-local.properties
+.env

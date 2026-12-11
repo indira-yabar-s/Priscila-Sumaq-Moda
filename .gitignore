@@ -1,0 +1,31 @@
+# Respaldo del historial anterior
+.git-respaldo/
+
+# Claves locales (nunca a GitHub)
+application-local.properties
+.env
+.env.local
+.env.*.local
+
+# Dependencias y compilados
+node_modules/
+target/
+dist/
+dist-ssr/
+*.class
+*.log
+
+# Archivos comprimidos (proyecto23.zip pesa 104 MB)
+*.zip
+*.tgz
+
+# Proyecto AVREN (otro proyecto)
+Backend/BackendARVENPE/
+Fronted/AVREN-PE-APP/
+
+# IDE y sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
